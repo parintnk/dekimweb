@@ -28,7 +28,7 @@ const trustPoints = [
   "ข้อมูลอัปเดตล่าสุด พฤศจิกายน 2026 — อ่านรีวิวสดได้ที่ Google",
 ];
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export default function ReviewsPage() {
   return (

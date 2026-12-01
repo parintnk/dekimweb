@@ -43,9 +43,10 @@ type ServiceRow = {
   created_at?: string;
 };
 
-// ponytail: one shared 60s cache keyed by table name — dedupes repeat queries within a
-// request (generateMetadata + page) and across requests on the dynamic /blog route, matching
-// the existing `revalidate = 60` on the static pages. Admin edits show up within a minute.
+// ponytail: one shared cache keyed by table name — dedupes repeat queries within a request
+// (generateMetadata + page) and across requests on the dynamic /blog route. Admin saves call
+// refreshSite (admin/refresh.ts), which clears it; the 1h expiry only catches direct DB edits.
+// A shorter revalidate here drags every static page down to it (and burns Vercel ISR writes).
 const cachedRows = unstable_cache(
   async (table: string): Promise<unknown[]> => {
     try {
@@ -61,7 +62,7 @@ const cachedRows = unstable_cache(
     }
   },
   ["content-rows"],
-  { revalidate: 60 },
+  { revalidate: 3600 },
 );
 
 async function rows<T>(table: string): Promise<T[]> {

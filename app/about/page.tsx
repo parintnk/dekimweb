@@ -18,7 +18,7 @@ import Team from "../components/team";
 import PageHeader from "../components/page-header";
 import { getGallery } from "../lib/content";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "เกี่ยวกับเรา",

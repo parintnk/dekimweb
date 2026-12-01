@@ -42,7 +42,7 @@ const socials = [
   { icon: FaTiktok, label: "TikTok", href: TIKTOK_URL },
 ];
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export default async function PromotionsPage() {
   const promos = await getPromotions();

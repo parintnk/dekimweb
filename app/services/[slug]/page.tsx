@@ -17,7 +17,7 @@ import { extractFaqs, faqJsonLd } from "../../lib/faq";
 import { serviceDetails } from "../details";
 import type { RateRow } from "../rates";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return serviceDetails.map((s) => ({ slug: s.slug }));

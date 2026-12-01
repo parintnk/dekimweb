@@ -21,6 +21,7 @@ import { notFound, useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { FiEye, FiEyeOff, FiMenu, FiPlus, FiTrash2 } from "react-icons/fi";
 import { supabase } from "../../lib/supabase";
+import { refreshSite } from "../refresh";
 import ConfirmDialog from "../confirm-dialog";
 import { sections } from "../sections";
 
@@ -160,7 +161,10 @@ export default function AdminSection() {
       setStatus(`บันทึกลำดับไม่สำเร็จ: ${failed.error.message}`);
       load();
     } else {
-      setStatus("บันทึกลำดับแล้ว ✓ หน้าเว็บอัปเดตภายใน 1 นาที");
+      supabase.auth.getSession().then(({ data }) =>
+        data.session && refreshSite(data.session.access_token),
+      );
+      setStatus("บันทึกลำดับแล้ว ✓ หน้าเว็บอัปเดตแล้ว");
     }
   }
 
@@ -185,8 +189,11 @@ export default function AdminSection() {
       setStatus(`เปลี่ยนสถานะไม่สำเร็จ: ${error.message}`);
       load();
     } else {
+      supabase.auth.getSession().then(({ data }) =>
+        data.session && refreshSite(data.session.access_token),
+      );
       setStatus(
-        next ? "ซ่อนแล้ว ✓ หายจากเว็บภายใน 1 นาที" : "แสดงแล้ว ✓ กลับมาภายใน 1 นาที",
+        next ? "ซ่อนแล้ว ✓ หายจากเว็บแล้ว" : "แสดงแล้ว ✓ กลับขึ้นเว็บแล้ว",
       );
     }
   }
@@ -199,6 +206,9 @@ export default function AdminSection() {
       .eq("id", row.id as string);
     if (error) setStatus(`ลบไม่สำเร็จ: ${error.message}`);
     else {
+      supabase.auth.getSession().then(({ data }) =>
+        data.session && refreshSite(data.session.access_token),
+      );
       setStatus("ลบแล้ว");
       load();
     }
@@ -255,7 +265,7 @@ export default function AdminSection() {
       <ConfirmDialog
         open={!!pendingDelete}
         title="ลบรายการนี้?"
-        detail={`"${(pendingDelete?.[config.labelKey] as string) || "รายการนี้"}" จะถูกลบถาวรและหายจากหน้าเว็บภายใน 1 นาที`}
+        detail={`"${(pendingDelete?.[config.labelKey] as string) || "รายการนี้"}" จะถูกลบถาวรและหายจากหน้าเว็บทันที`}
         onConfirm={() => pendingDelete && remove(pendingDelete)}
         onCancel={() => setPendingDelete(null)}
       />

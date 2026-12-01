@@ -17,7 +17,7 @@ import { articles } from "../articles";
 import { getArticles } from "../../lib/content";
 import { extractFaqs, faqJsonLd } from "../../lib/faq";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));

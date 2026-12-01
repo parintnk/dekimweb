@@ -3,7 +3,7 @@ import { htmlUrl, MD_FOOTER, pageMarkdown } from "../../lib/llms";
 // Markdown twin of each page (llmstxt.org: "/about" → "/about.md", "/" → "/index.md").
 // Reached through the `/:path*.md` rewrite in next.config.ts, not linked directly.
 export const dynamic = "force-static";
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export async function GET(
   _req: Request,

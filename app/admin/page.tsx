@@ -48,7 +48,7 @@ export default function AdminDashboard() {
         <p className="mt-2 max-w-sm text-sm leading-6 text-white/70">
           จัดการทุกอย่างบนเว็บไซต์ได้จากที่นี่ — เนื้อหาทั้งหมด{" "}
           <span className="tabular-nums text-white">{total}</span> รายการ
-          แก้ไขแล้วหน้าเว็บอัปเดตเองภายใน 1 นาที
+          แก้ไขแล้วหน้าเว็บอัปเดตทันที
         </p>
         <div className="mt-6 flex flex-wrap gap-2">
           <Link
@@ -99,7 +99,7 @@ export default function AdminDashboard() {
           การอัปเดตหน้าเว็บ
         </p>
         <p className="mt-2 text-sm leading-6 text-ink-body">
-          ทุกการบันทึกมีผลกับหน้าเว็บจริงภายใน 1 นาที ไม่ต้องกดอะไรเพิ่ม —
+          ทุกการบันทึกมีผลกับหน้าเว็บจริงทันที ไม่ต้องกดอะไรเพิ่ม —
           เปิดดูผลได้เลย
         </p>
         <Link

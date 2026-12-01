@@ -28,6 +28,7 @@ import {
 } from "react-icons/fi";
 import { DEFAULT_FRAME, frameStyle, type Frame } from "../../../lib/frame";
 import { supabase } from "../../../lib/supabase";
+import { refreshSite } from "../../refresh";
 import { blocksToHtml } from "../../blocks-doc";
 import ConfirmDialog from "../../confirm-dialog";
 import ImageField from "../../image-field";
@@ -348,19 +349,27 @@ export default function AdminRecordPage() {
         return;
       }
       setDirty(false);
+      supabase.auth.getSession().then(({ data }) =>
+        data.session && refreshSite(data.session.access_token),
+      );
       router.replace(`/admin/${section}/${data.id}`);
-      setStatus("บันทึกแล้ว ✓ หน้าเว็บอัปเดตภายใน 1 นาที");
+      setStatus("บันทึกแล้ว ✓ หน้าเว็บอัปเดตแล้ว");
     } else {
       const { error } = await supabase
         .from(config.table)
         .update(row)
         .eq("id", id);
       setBusy(false);
-      if (!error) setDirty(false);
+      if (!error) {
+        setDirty(false);
+        supabase.auth.getSession().then(({ data }) =>
+          data.session && refreshSite(data.session.access_token),
+        );
+      }
       setStatus(
         error
           ? `บันทึกไม่สำเร็จ: ${error.message}`
-          : "บันทึกแล้ว ✓ หน้าเว็บอัปเดตภายใน 1 นาที",
+          : "บันทึกแล้ว ✓ หน้าเว็บอัปเดตแล้ว",
       );
     }
   }
@@ -371,6 +380,9 @@ export default function AdminRecordPage() {
     if (error) setStatus(`ลบไม่สำเร็จ: ${error.message}`);
     else {
       setDirty(false);
+      supabase.auth.getSession().then(({ data }) =>
+        data.session && refreshSite(data.session.access_token),
+      );
       router.push(`/admin/${section}`);
     }
   }
@@ -645,7 +657,7 @@ export default function AdminRecordPage() {
       <ConfirmDialog
         open={confirmDelete}
         title={`ลบ${config.title}นี้ถาวร?`}
-        detail="ข้อมูลจะถูกลบออกจากระบบและหายจากหน้าเว็บภายใน 1 นาที การลบไม่สามารถย้อนกลับได้"
+        detail="ข้อมูลจะถูกลบออกจากระบบและหายจากหน้าเว็บทันที การลบไม่สามารถย้อนกลับได้"
         onConfirm={remove}
         onCancel={() => setConfirmDelete(false)}
       />
