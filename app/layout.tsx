@@ -122,6 +122,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           }}
         />
         {/* End Google Tag Manager */}
+        {/* Ahrefs Web Analytics */}
+        <script
+          src="https://analytics.ahrefs.com/analytics.js"
+          data-key="V84dBpQq4ZQVWUOnA8CAwA"
+          async
+        />
         {/* ponytail: runs before paint so dark mode never flashes white. Inline is the point — a
             deferred script would paint light first. */}
         <script
